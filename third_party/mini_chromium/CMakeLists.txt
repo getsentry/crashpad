@@ -147,7 +147,6 @@ endif()
 
 if(APPLE AND NOT IOS)
     target_link_libraries(mini_chromium PUBLIC
-        "-framework ApplicationServices"
         "-framework CoreFoundation"
         "-framework Foundation"
         "-framework IOKit"
