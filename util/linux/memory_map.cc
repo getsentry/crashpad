@@ -297,6 +297,7 @@ bool MemoryMap::Initialize(PtraceConnection* connection) {
     }
 
     DCHECK(result == ParseResult::kRetry);
+    mappings_.clear();
   } while (--attempts > 0);
 
   LOG(ERROR) << "retry count exceeded";
