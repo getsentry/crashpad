@@ -34,8 +34,8 @@ class WorkerThreadImpl final : public Thread {
       semaphore_.TimedWait(initial_work_delay_);
 
     while (self_->running_ || self_->do_work_now_) {
-      self_->delegate_->DoWork(self_);
       self_->do_work_now_ = false;
+      self_->delegate_->DoWork(self_);
       semaphore_.TimedWait(self_->work_interval_);
     }
   }
