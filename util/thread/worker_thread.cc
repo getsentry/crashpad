@@ -1,4 +1,4 @@
-// Copyright 2015 The Crashpad Authors. All rights reserved.
+// Copyright 2015 The Crashpad Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -34,8 +34,8 @@ class WorkerThreadImpl final : public Thread {
       semaphore_.TimedWait(initial_work_delay_);
 
     while (self_->running_ || self_->do_work_now_) {
-      self_->delegate_->DoWork(self_);
       self_->do_work_now_ = false;
+      self_->delegate_->DoWork(self_);
       semaphore_.TimedWait(self_->work_interval_);
     }
   }
